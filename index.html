@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giving Tree Admin - API Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 60px;
+            background: white;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #34495e;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        
+        h4 {
+            color: #555;
+            font-size: 16px;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        p {
+            margin-bottom: 12px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #e74c3c;
+        }
+        
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        
+        th {
+            background: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        
+        .base-url {
+            background: #e8f4f8;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+            font-family: monospace;
+        }
+        
+        .endpoint {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            font-family: monospace;
+        }
+        
+        .method {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 12px;
+            margin-right: 8px;
+        }
+        
+        .post {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .get {
+            background: #3498db;
+            color: white;
+        }
+        
+        .step-box {
+            background: #fff9e6;
+            border: 1px solid #f39c12;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .step-box table {
+            margin-top: 10px;
+        }
+        
+        ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        @media print {
+            body {
+                padding: 20px;
+            }
+            
+            h2 {
+                page-break-before: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Giving Tree Admin — API Documentation</h1>
+    <p class="subtitle">Complete Reference for Payments and Data Fetching</p>
+    
+    <div class="base-url">
+        <strong>Base URL:</strong> https://giving-tree-admin.onrender.com
+    </div>
+
+    <h2>1. PAYMENTS (/payments)</h2>
+    
+    <h3>Initialize Payment</h3>
+    <p>Creates a Paystack transaction reference and returns the authorization URL the user must be redirected to.</p>
+    
+    <h4>Endpoint</h4>
+    <div class="endpoint">
+        <span class="method post">POST</span> /payments/api/initialize-payment
+    </div>
+    
+    <h4>Headers</h4>
+    <p><code>Content-Type: application/json</code></p>
+    
+    <h4>Request Body Fields</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Required</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>email</td>
+                <td>String</td>
+                <td>Yes</td>
+                <td>Donor's email address</td>
+            </tr>
+            <tr>
+                <td>amount</td>
+                <td>Float/Int</td>
+                <td>Yes</td>
+                <td>Amount in Naira (backend converts to kobo)</td>
+            </tr>
+            <tr>
+                <td>id</td>
+                <td>Int</td>
+                <td>Yes</td>
+                <td>Wish/Item ID being funded</td>
+            </tr>
+            <tr>
+                <td>quantity</td>
+                <td>Int</td>
+                <td>No</td>
+                <td>Number of units</td>
+            </tr>
+            <tr>
+                <td>unit_price</td>
+                <td>Float</td>
+                <td>No</td>
+                <td>Price per unit</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h4>Example Request (JSON)</h4>
+    <pre>{
+  "email": "donor@example.com",
+  "amount": 5000,
+  "id": 12,
+  "quantity": 2,
+  "unit_price": 2500
+}</pre>
+    
+    <h4>Success Response</h4>
+    <pre>{
+  "status": true,
+  "auth_url": "https://checkout.paystack.com/access_code",
+  "reference": "t43894038403"
+}</pre>
+    
+    <h4>Frontend Action</h4>
+    <p>Redirect user to the <code>auth_url</code> returned.</p>
+    
+    <h3>Payment Callback (Verification)</h3>
+    <p>Verifies a Paystack transaction after payment is completed.</p>
+    
+    <h4>Endpoint</h4>
+    <div class="endpoint">
+        <span class="method get">GET</span> /payments/payment_callback?reference=YOUR_REFERENCE
+    </div>
+    
+    <h4>Description</h4>
+    <p>Frontend extracts reference from URL, calls this endpoint, backend verifies and updates database.</p>
+    
+    <h4>Example Success Response</h4>
+    <pre>Success! You paid for Item ID: 12</pre>
+
+    <h2>2. GETTERS (/getters)</h2>
+    <p>Read-only data for the frontend</p>
+    
+    <h3>Endpoints Overview</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Endpoint</th>
+                <th>Method</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>/getters/charities</td>
+                <td><span class="method get">GET</span></td>
+                <td>Fetch all charities</td>
+            </tr>
+            <tr>
+                <td>/getters/wishes</td>
+                <td><span class="method get">GET</span></td>
+                <td>Fetch all wishes needing funding</td>
+            </tr>
+            <tr>
+                <td>/getters/payments</td>
+                <td><span class="method get">GET</span></td>
+                <td>Fetch all successful payment logs</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h3>Charities Response Example</h3>
+    <pre>{
+  "success": true,
+  "charities": [
+    {
+      "id": 1,
+      "name": "Local NGO",
+      "description": "Helping the community...",
+      "website": "https://ngo.com",
+      "image_url": "...",
+      "active": true,
+      "created_at": "2025-10-11T10:00:00"
+    }
+  ]
+}</pre>
+    
+    <h3>Wishes Response Example</h3>
+    <pre>{
+  "success": true,
+  "wishes": [
+    {
+      "id": 101,
+      "name": "School Books",
+      "description": "Books for Grade 5",
+      "unit_price": 1000,
+      "quantity": 10,
+      "current_price": 500,
+      "total_price": 10000,
+      "charity_name": "Local NGO",
+      "fulfilled": false,
+      "created_at": "2025-11-01T12:00:00"
+    }
+  ]
+}</pre>
+    
+    <h3>Payment History Response Example</h3>
+    <pre>{
+  "success": true,
+  "payments": [
+    {
+      "id": 50,
+      "wish_id": 101,
+      "wish_name": "School Books",
+      "charity_name": "Local NGO",
+      "amount": 2000,
+      "donor_email": "donor@example.com",
+      "payment_date": "2025-12-03T08:00:00"
+    }
+  ]
+}</pre>
+
+    <h2>3. FRONTEND USAGE GUIDE</h2>
+    <p>Step-by-step flow for payments & data usage:</p>
+    
+    <div class="step-box">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 60px;">Step</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Call POST /payments/api/initialize-payment with all fields</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>If response.status === true, redirect to auth_url</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>After Paystack redirects back, extract reference from URL</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Call /payments/payment_callback?reference=REF to verify payment</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Use GET /getters/wishes to populate homepage item cards</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Use GET /getters/charities to display charity profiles</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Use GET /getters/payments for admin dashboard history</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>4. REACT PAYMENT SNIPPET</h2>
+    <p>Fully cleaned implementation example:</p>
+    
+    <pre>import React from "react";
+
+export default function PayButton() {
+
+  const handlePayment = async () => {
+    const email = "akapsyjr@gmail.com";
+    const quantity = 7;
+    const unit_price = 2500;
+    const amount = 45000;
+    const id = 9;
+
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:5000/payments/api/initialize-payment",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email,
+            quantity: Number(quantity),
+            unit_price: Number(unit_price),
+            amount: Number(amount),
+            id: Number(id)
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (data.status === true) {
+        window.location.href = data.auth_url;
+      } else {
+        alert("Payment initialization failed: " + 
+              (data.message || "Unknown error"));
+      }
+
+    } catch (error) {
+      console.error("Payment Error:", error);
+      alert("Something went wrong initializing payment.");
+    }
+  };
+
+  return (
+    &lt;button 
+      onClick={handlePayment} 
+      style={{ 
+        padding: "10px", 
+        background: "black", 
+        color: "white" 
+      }}
+    &gt;
+      Make Payment
+    &lt;/button&gt;
+  );
+}</pre>
+
+</body>
+</html>
